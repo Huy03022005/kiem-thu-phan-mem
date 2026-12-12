@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="error-code">{{ status }}</div>
+  <h1 class="page-title">{{ title }}</h1>
+  <p class="text-muted">{{ message or 'Đã có lỗi xảy ra.' }}</p>
+  <a class="btn btn-primary" href="{{ url_for('books.index') }}">Về trang chủ</a>
+</div>
+{% endblock %}

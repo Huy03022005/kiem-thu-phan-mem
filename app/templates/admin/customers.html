@@ -1,0 +1,22 @@
+{% extends "admin/base_admin.html" %}
+{% from "_macros.html" import render_pagination with context %}
+{% block title %}Khách hàng{% endblock %}
+{% block admin_content %}
+<h1 class="page-title">Khách hàng</h1>
+<form class="d-flex gap-2 mb-3" method="get" action="{{ url_for('admin.customers') }}">
+  <input class="form-control" name="q" value="{{ keyword }}" placeholder="Tìm theo họ tên, tên đăng nhập hoặc email" aria-label="Tìm khách hàng">
+  <button class="btn btn-outline-primary" type="submit">Tìm</button>
+</form>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Mã</th><th>Họ tên</th><th>Tên đăng nhập</th><th>Email</th><th>Ngày tạo</th><th>Trạng thái</th></tr></thead>
+  <tbody>
+  {% for c in customers %}
+    <tr><td>{{ c.id }}</td><td>{{ c.full_name or '—' }}</td><td>{{ c.username }}</td><td>{{ c.email }}</td><td>{{ c.created_at }}</td>
+      <td>{% if c.is_active %}<span class="badge text-bg-success">Hoạt động</span>{% else %}<span class="badge text-bg-secondary">Bị khóa</span>{% endif %}</td></tr>
+  {% else %}
+    <tr><td colspan="6" class="text-center text-muted py-4">Không tìm thấy khách hàng nào.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{{ render_pagination(pagination, 'admin.customers', q=keyword) }}
+{% endblock %}

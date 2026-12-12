@@ -1,0 +1,37 @@
+{% extends "admin/base_admin.html" %}
+{% from "_macros.html" import csrf, input_field, cover with context %}
+{% block title %}{{ 'Sửa sách' if book else 'Thêm sách' }}{% endblock %}
+{% block admin_content %}
+<h1 class="page-title">{{ 'Sửa sách' if book else 'Thêm sách mới' }}</h1>
+{% set action = url_for('admin.book_edit', book_id=book.id) if book else url_for('admin.book_create') %}
+<form method="post" action="{{ action }}" enctype="multipart/form-data" novalidate style="max-width:42rem">
+  {{ csrf() }}
+  {{ input_field('title', 'Tiêu đề', form.get('title', ''), error=errors.get('title')) }}
+  {{ input_field('author', 'Tác giả', form.get('author', ''), error=errors.get('author')) }}
+  <div class="mb-3">
+    <label class="form-label" for="f-category_id">Danh mục</label>
+    <select class="form-select {{ 'is-invalid' if errors.get('category_id') }}" id="f-category_id" name="category_id">
+      <option value="">-- Chọn danh mục --</option>
+      {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if form.get('category_id') | string == c.id | string }}>{{ c.name }}</option>{% endfor %}
+    </select>
+    {% if errors.get('category_id') %}<div class="invalid-feedback">{{ errors.get('category_id') }}</div>{% endif %}
+  </div>
+  <div class="row">
+    <div class="col-sm-6">{{ input_field('price', 'Giá (đồng)', form.get('price', ''), 'number', error=errors.get('price'), attrs='min="0" step="1"') }}</div>
+    <div class="col-sm-6">{{ input_field('stock', 'Tồn kho', form.get('stock', ''), 'number', error=errors.get('stock'), attrs='min="0" step="1"') }}</div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="f-description">Mô tả</label>
+    <textarea class="form-control {{ 'is-invalid' if errors.get('description') }}" id="f-description" name="description" rows="4">{{ form.get('description', '') }}</textarea>
+    {% if errors.get('description') %}<div class="invalid-feedback">{{ errors.get('description') }}</div>{% endif %}
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="f-cover">Ảnh bìa</label>
+    {% if book and book.cover_image %}<div class="thumb mb-2">{{ cover(book) }}</div>{% endif %}
+    <input class="form-control {{ 'is-invalid' if errors.get('cover') }}" id="f-cover" name="cover" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+    {% if errors.get('cover') %}<div class="invalid-feedback">{{ errors.get('cover') }}</div>{% else %}<div class="form-text">Để trống để giữ ảnh hiện tại (hoặc dùng bìa mặc định). Tối đa 2 MB.</div>{% endif %}
+  </div>
+  <button class="btn btn-primary" type="submit">Lưu</button>
+  <a class="btn btn-link" href="{{ url_for('admin.books') }}">Hủy</a>
+</form>
+{% endblock %}

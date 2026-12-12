@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import book_card, render_pagination with context %}
+{% block title %}Trang chủ{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Tìm cuốn sách tiếp theo của bạn</h1>
+  <p>Tra cứu theo tên sách hoặc tác giả, hoặc chọn một danh mục bên dưới.</p>
+  <form action="{{ url_for('books.search') }}" method="get" class="hero-search" role="search">
+    <input class="form-control form-control-lg" type="search" name="keyword" placeholder="Ví dụ: Nguyễn Nhật Ánh" aria-label="Từ khóa tìm kiếm">
+    <button class="btn btn-primary btn-lg" type="submit">Tìm sách</button>
+  </form>
+  {% if nav_categories %}
+  <div class="chips">
+    {% for c in nav_categories %}<a class="chip" href="{{ url_for('books.category', category_id=c.id) }}">{{ c.name }}</a>{% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<h2 class="section-title">Sách mới nhất</h2>
+{% if books %}
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+    {% for book in books %}<div class="col">{{ book_card(book) }}</div>{% endfor %}
+  </div>
+  {{ render_pagination(pagination, 'books.index') }}
+{% else %}
+  <div class="empty-state">Cửa hàng chưa có sách nào. Quản trị viên có thể thêm sách trong khu quản trị.</div>
+{% endif %}
+{% endblock %}

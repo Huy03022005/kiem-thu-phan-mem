@@ -1,0 +1,27 @@
+{% extends "admin/base_admin.html" %}
+{% from "_macros.html" import csrf, status_badge with context %}
+{% block title %}Đơn hàng #{{ order.id }}{% endblock %}
+{% block admin_content %}
+<h1 class="page-title">Đơn hàng #{{ order.id }} {{ status_badge(order.status) }}</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-6"><div class="summary-box"><h2 class="h6">Khách hàng</h2>
+    <div>{{ order.customer_name }} ({{ order.username }})</div><div>Ngày đặt: {{ order.created_at }}</div></div></div>
+  <div class="col-md-6"><div class="summary-box"><h2 class="h6">Giao tới</h2>
+    <div>{{ order.receiver_name }} · {{ order.phone }}</div><div>{{ order.address }}</div></div></div>
+</div>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Sách</th><th class="text-end">Đơn giá</th><th class="text-end">SL</th><th class="text-end">Thành tiền</th></tr></thead>
+  <tbody>{% for i in order.items %}
+    <tr><td>{{ i.book_title }}</td><td class="text-end">{{ i.unit_price | vnd }}</td><td class="text-end">{{ i.quantity }}</td><td class="text-end">{{ i.subtotal | vnd }}</td></tr>
+  {% endfor %}</tbody>
+  <tfoot><tr><th colspan="3" class="text-end">Tổng cộng</th><th class="text-end">{{ order.total_amount | vnd }}</th></tr></tfoot>
+</table></div>
+<form class="d-flex gap-2 align-items-center" method="post" action="{{ url_for('admin.order_update_status') }}">
+  {{ csrf() }}<input type="hidden" name="order_id" value="{{ order.id }}"><input type="hidden" name="from" value="detail">
+  <select class="form-select" name="status" aria-label="Trạng thái mới" style="max-width:14rem">
+    {% for s in ['PENDING', 'SHIPPING', 'COMPLETED', 'CANCELLED'] %}<option value="{{ s }}" {{ 'selected' if order.status == s }}>{{ s | status_label }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit">Cập nhật trạng thái</button>
+  <a class="btn btn-link" href="{{ url_for('admin.orders') }}">Quay lại</a>
+</form>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "admin/base_admin.html" %}
+{% from "_macros.html" import csrf, render_pagination, status_badge with context %}
+{% block title %}Đơn hàng{% endblock %}
+{% block admin_content %}
+<h1 class="page-title">Quản lý đơn hàng</h1>
+<form class="d-flex gap-2 mb-3" method="get" action="{{ url_for('admin.orders') }}">
+  <select class="form-select" name="status" aria-label="Lọc theo trạng thái" style="max-width:14rem">
+    <option value="">Tất cả trạng thái</option>
+    {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if status == s }}>{{ s | status_label }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-outline-primary" type="submit">Lọc</button>
+</form>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Mã</th><th>Khách hàng</th><th>Ngày đặt</th><th class="text-end">Tổng tiền</th><th>Trạng thái</th><th>Cập nhật</th><th></th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td><a href="{{ url_for('admin.order_detail', order_id=o.id) }}">#{{ o.id }}</a></td>
+      <td>{{ o.customer_name }}</td><td>{{ o.created_at }}</td><td class="text-end">{{ o.total_amount | vnd }}</td>
+      <td>{{ status_badge(o.status) }}</td>
+      <td>
+        <form class="d-flex gap-1" method="post" action="{{ url_for('admin.order_update_status') }}">
+          {{ csrf() }}<input type="hidden" name="order_id" value="{{ o.id }}">
+          <select class="form-select form-select-sm" name="status" aria-label="Trạng thái mới">
+            {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if o.status == s }}>{{ s | status_label }}</option>{% endfor %}
+          </select>
+          <button class="btn btn-outline-primary btn-sm" type="submit">Lưu</button>
+        </form>
+      </td>
+      <td class="text-end">
+        <form method="post" action="{{ url_for('admin.order_delete', order_id=o.id) }}" data-confirm="Xóa đơn hàng #{{ o.id }}?">{{ csrf() }}<button class="btn btn-outline-danger btn-sm" type="submit">Xóa</button></form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="text-center text-muted py-4">Không có đơn hàng nào.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{{ render_pagination(pagination, 'admin.orders', status=status or '') }}
+{% endblock %}

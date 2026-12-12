@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cover, book_card, csrf with context %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{{ url_for('books.index') }}">Trang chủ</a></li>
+  <li class="breadcrumb-item"><a href="{{ url_for('books.category', category_id=book.category_id) }}">{{ book.category_name }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ book.title }}</li>
+</ol></nav>
+
+<div class="row g-4">
+  <div class="col-md-4 col-lg-3"><div class="detail-cover">{{ cover(book) }}</div></div>
+  <div class="col-md-8 col-lg-9">
+    <h1 class="page-title">{{ book.title }}</h1>
+    <p class="mb-1">Tác giả: <strong>{{ book.author }}</strong></p>
+    <p class="mb-3">Thể loại: <a href="{{ url_for('books.category', category_id=book.category_id) }}">{{ book.category_name }}</a></p>
+    <p class="detail-price">{{ book.price | vnd }}</p>
+    {% if book.stock > 0 %}
+      <p class="text-success">Còn {{ book.stock }} cuốn trong kho</p>
+      <form method="post" action="{{ url_for('cart.add') }}" class="row g-2 align-items-end mb-4">
+        {{ csrf() }}
+        <input type="hidden" name="book_id" value="{{ book.id }}">
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <div class="col-auto">
+          <label class="form-label" for="qty">Số lượng</label>
+          <input class="form-control" id="qty" type="number" name="quantity" value="1" min="1" max="{{ book.stock }}" style="width:6.5rem">
+        </div>
+        <div class="col-auto"><button class="btn btn-primary" type="submit">Thêm vào giỏ hàng</button></div>
+      </form>
+    {% else %}
+      <p class="text-danger fw-semibold">Hết hàng</p>
+    {% endif %}
+    <h2 class="h5">Giới thiệu</h2>
+    <p class="detail-desc">{{ book.description or 'Sách chưa có phần giới thiệu.' }}</p>
+  </div>
+</div>
+
+{% if related %}
+  <h2 class="section-title mt-5">Sách cùng thể loại</h2>
+  <div class="row row-cols-2 row-cols-md-4 g-3">
+    {% for b in related %}<div class="col">{{ book_card(b) }}</div>{% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

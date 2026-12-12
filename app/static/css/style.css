@@ -1,0 +1,90 @@
+/* BOOKSHOP - giao diện xanh navy / trắng / xanh dương, chữ có chân cho tiêu đề để gợi cảm giác sách. */
+:root {
+  --navy: #0b2545;
+  --navy-2: #13315c;
+  --blue: #2f6fde;
+  --blue-dark: #2358b8;
+  --sky: #e8effc;
+  --ink: #17202e;
+  --muted: #5b6678;
+  --line: #d9e1ef;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+}
+body { color: var(--ink); background: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+h1, h2, h3, .page-title, .section-title, .brand span { font-family: var(--serif); }
+a { color: var(--blue-dark); }
+.btn-primary { --bs-btn-bg: var(--blue); --bs-btn-border-color: var(--blue); --bs-btn-hover-bg: var(--blue-dark); --bs-btn-hover-border-color: var(--blue-dark); --bs-btn-active-bg: var(--blue-dark); }
+.btn-outline-primary { --bs-btn-color: var(--blue-dark); --bs-btn-border-color: var(--blue); --bs-btn-hover-bg: var(--blue); --bs-btn-hover-border-color: var(--blue); }
+:focus-visible { outline: 3px solid #7fb0ff; outline-offset: 2px; }
+
+.site-header { background: var(--navy); }
+.brand { display: inline-flex; align-items: center; gap: .55rem; }
+.brand span { font-weight: 700; letter-spacing: .06em; font-size: 1.25rem; color: #fff; }
+.search-form { display: flex; gap: .4rem; flex: 1 1 auto; max-width: 30rem; }
+.navbar .nav-link { color: #dbe6fb; }
+.navbar .nav-link:hover { color: #fff; }
+.navbar .dropdown-menu form .dropdown-item { background: none; border: 0; width: 100%; text-align: left; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1.25rem 0; font-size: .9rem; margin-top: 3rem; }
+
+.page-title { color: var(--navy); font-weight: 700; margin-bottom: 1rem; }
+.section-title { color: var(--navy); font-size: 1.5rem; margin: 1.75rem 0 1rem; }
+.hero { background: var(--sky); border-left: 6px solid var(--blue); padding: 2rem 1.75rem; border-radius: 4px; }
+.hero h1 { color: var(--navy); font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin-bottom: .4rem; }
+.hero p { color: var(--muted); max-width: 40rem; }
+.hero-search { display: flex; gap: .5rem; max-width: 36rem; margin: 1rem 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; text-decoration: none; color: var(--navy-2); }
+.chip:hover { border-color: var(--blue); color: var(--blue-dark); }
+
+/* Bìa sách mặc định: khối màu + tên sách, mỗi sách một sắc xanh theo id. */
+.book-cover { aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: space-between; padding: .9rem .8rem; color: #fff; border-radius: 3px 8px 8px 3px; box-shadow: inset 6px 0 0 rgba(255,255,255,.14); overflow: hidden; }
+.book-cover .cover-title { font-family: var(--serif); font-weight: 700; font-size: 1rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.book-cover .cover-author { font-size: .75rem; opacity: .85; }
+.tone-0 { background: #0b2545; } .tone-1 { background: #13315c; } .tone-2 { background: #1d4e89; }
+.tone-3 { background: #2f6fde; } .tone-4 { background: #274c77; } .tone-5 { background: #1b3a6b; }
+.book-cover-img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px 8px 8px 3px; display: block; }
+
+.book-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.book-card-cover { display: block; padding: .8rem .8rem 0; }
+.book-card-body { padding: .8rem; display: flex; flex-direction: column; flex: 1; }
+.book-card-title { font-size: 1rem; margin: 0 0 .15rem; line-height: 1.3; }
+.book-card-title a { color: var(--navy); text-decoration: none; }
+.book-card-title a:hover { text-decoration: underline; }
+.book-card-author { color: var(--muted); font-size: .85rem; margin-bottom: .4rem; }
+.book-card-price { font-weight: 700; color: var(--blue-dark); margin-top: auto; margin-bottom: .5rem; }
+.detail-cover { max-width: 17rem; }
+.detail-price { font-size: 1.8rem; font-weight: 700; color: var(--blue-dark); }
+.detail-desc { max-width: 42rem; white-space: pre-line; }
+
+.empty-state { border: 1px dashed var(--line); background: #f8fafe; padding: 2rem 1.25rem; text-align: center; color: var(--muted); border-radius: 6px; }
+.auth-card { max-width: 26rem; margin: 1.5rem auto; border: 1px solid var(--line); border-radius: 8px; padding: 1.75rem; }
+.summary-box { border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; background: #fbfcff; height: 100%; }
+.cart-table .thumb, .thumb { width: 3.2rem; flex: none; }
+.cart-table .thumb .book-cover { padding: .3rem; }
+.cart-table .thumb .cover-title { font-size: .5rem; -webkit-line-clamp: 3; }
+.cart-table .thumb .cover-author { display: none; }
+.cart-summary { display: flex; justify-content: flex-end; align-items: baseline; gap: 1.5rem; border-top: 2px solid var(--navy); padding-top: .75rem; }
+.cart-total { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+.error-page { text-align: center; padding: 3rem 0; }
+.error-code { font-family: var(--serif); font-size: 5rem; font-weight: 700; color: var(--blue); line-height: 1; }
+
+/* Khu quản trị */
+.admin-layout { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem; }
+.admin-sidebar { background: var(--navy); border-radius: 8px; padding: 1rem .6rem; align-self: start; position: sticky; top: 1rem; }
+.admin-sidebar-title { color: #9fb8e6; font-size: .8rem; padding: 0 .8rem .5rem; }
+.admin-sidebar .nav-link { color: #dbe6fb; border-radius: 6px; padding: .5rem .8rem; }
+.admin-sidebar .nav-link:hover { background: var(--navy-2); color: #fff; }
+.admin-sidebar .nav-link.active { background: var(--blue); color: #fff; }
+.admin-content { min-width: 0; }
+.kpi { border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.25rem; background: #fff; height: 100%; }
+.kpi-main { background: var(--navy); border-color: var(--navy); color: #fff; }
+.kpi-label { font-size: .9rem; color: var(--muted); }
+.kpi-main .kpi-label, .kpi-main .kpi-note { color: #b9cdf3; }
+.kpi-value { font-family: var(--serif); font-size: 2rem; font-weight: 700; }
+.kpi-note { font-size: .8rem; color: var(--muted); }
+@media (max-width: 767.98px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-sidebar { position: static; }
+  .admin-sidebar nav { flex-direction: row !important; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

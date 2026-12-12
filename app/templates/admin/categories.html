@@ -1,0 +1,30 @@
+{% extends "admin/base_admin.html" %}
+{% from "_macros.html" import csrf with context %}
+{% block title %}Danh mục{% endblock %}
+{% block admin_content %}
+<h1 class="page-title">Danh mục sách</h1>
+<form class="row g-2 mb-4" method="post" action="{{ url_for('admin.category_create') }}">
+  {{ csrf() }}
+  <div class="col-md-4"><input class="form-control" name="name" placeholder="Tên danh mục" required maxlength="100" aria-label="Tên danh mục"></div>
+  <div class="col-md-6"><input class="form-control" name="description" placeholder="Mô tả (không bắt buộc)" maxlength="500" aria-label="Mô tả"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Thêm</button></div>
+</form>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Tên</th><th>Mô tả</th><th class="text-end">Số sách</th><th></th></tr></thead>
+  <tbody>
+  {% for c in categories %}
+    <tr>
+      <td><input class="form-control form-control-sm" name="name" value="{{ c.name }}" form="cat-{{ c.id }}" aria-label="Tên danh mục"></td>
+      <td><input class="form-control form-control-sm" name="description" value="{{ c.description }}" form="cat-{{ c.id }}" aria-label="Mô tả"></td>
+      <td class="text-end">{{ c.book_count }}</td>
+      <td class="text-end text-nowrap">
+        <form id="cat-{{ c.id }}" class="d-inline" method="post" action="{{ url_for('admin.category_update', category_id=c.id) }}">{{ csrf() }}<button class="btn btn-outline-primary btn-sm" type="submit">Lưu</button></form>
+        <form class="d-inline" method="post" action="{{ url_for('admin.category_delete', category_id=c.id) }}" data-confirm="Xóa danh mục “{{ c.name }}”?">{{ csrf() }}<button class="btn btn-outline-danger btn-sm" type="submit">Xóa</button></form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="text-center text-muted py-4">Chưa có danh mục nào.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

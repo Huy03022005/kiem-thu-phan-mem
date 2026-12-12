@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cover, csrf with context %}
+{% block title %}Giỏ hàng{% endblock %}
+{% block content %}
+<h1 class="page-title">Giỏ hàng</h1>
+{% if is_empty %}
+  <div class="empty-state">Giỏ hàng đang trống. <a href="{{ url_for('books.index') }}">Xem sách mới</a> để bắt đầu chọn.</div>
+{% else %}
+<div class="table-responsive">
+  <table class="table align-middle cart-table">
+    <thead><tr><th>Sách</th><th class="text-end">Đơn giá</th><th style="width:11rem">Số lượng</th><th class="text-end">Thành tiền</th><th></th></tr></thead>
+    <tbody>
+    {% for item in items %}
+      <tr>
+        <td>
+          <div class="d-flex align-items-center gap-3">
+            <div class="thumb">{{ cover(item.book) }}</div>
+            <div><a class="fw-semibold" href="{{ url_for('books.detail', book_id=item.book.id) }}">{{ item.book.title }}</a>
+              <div class="text-muted small">{{ item.book.author }}</div></div>
+          </div>
+        </td>
+        <td class="text-end">{{ item.book.price | vnd }}</td>
+        <td>
+          <form method="post" action="{{ url_for('cart.update') }}" class="d-flex gap-2">
+            {{ csrf() }}
+            <input type="hidden" name="book_id" value="{{ item.book.id }}">
+            <input class="form-control form-control-sm" type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.book.stock }}" aria-label="Số lượng">
+            <button class="btn btn-outline-primary btn-sm" type="submit">Cập nhật</button>
+          </form>
+        </td>
+        <td class="text-end fw-semibold">{{ item.subtotal | vnd }}</td>
+        <td class="text-end">
+          <form method="post" action="{{ url_for('cart.remove') }}">
+            {{ csrf() }}<input type="hidden" name="book_id" value="{{ item.book.id }}">
+            <button class="btn btn-link text-danger btn-sm" type="submit">Xóa</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="cart-summary">
+  <div>Tổng cộng ({{ total_quantity }} cuốn)</div>
+  <div class="cart-total" id="cart-total">{{ total_amount | vnd }}</div>
+</div>
+<div class="d-flex justify-content-between mt-3">
+  <a class="btn btn-outline-secondary" href="{{ url_for('books.index') }}">Tiếp tục mua sắm</a>
+  <a class="btn btn-primary" href="{{ url_for('orders.checkout') }}">Đặt hàng</a>
+</div>
+{% endif %}
+{% endblock %}

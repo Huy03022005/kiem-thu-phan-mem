@@ -1,0 +1,39 @@
+Name                                      Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------
+app/__init__.py                              84      1     10      1    98%   40->43, 115
+app/config.py                                21      0      0      0   100%
+app/db.py                                    35      0      8      1    98%   31->33
+app/exceptions.py                            18      0      0      0   100%
+app/models/__init__.py                        6      0      0      0   100%
+app/models/base.py                            5      0      0      0   100%
+app/models/book.py                           24      0      2      0   100%
+app/models/category.py                       13      0      2      0   100%
+app/models/order.py                          30      0      2      0   100%
+app/models/order_item.py                     18      0      2      0   100%
+app/models/user.py                           28      0      2      0   100%
+app/repositories/__init__.py                  0      0      0      0   100%
+app/repositories/book_repository.py          45      0      4      0   100%
+app/repositories/category_repository.py      24      0      2      0   100%
+app/repositories/order_repository.py         44      0      6      0   100%
+app/repositories/user_repository.py          33      0      2      0   100%
+app/routes/__init__.py                        0      0      0      0   100%
+app/routes/admin_routes.py                  141      0      6      0   100%
+app/routes/api_routes.py                     19      0      2      0   100%
+app/routes/auth_routes.py                    54      0     16      0   100%
+app/routes/book_routes.py                    23      0      0      0   100%
+app/routes/cart_routes.py                    48      0      2      0   100%
+app/routes/order_routes.py                   46      0      4      0   100%
+app/seed.py                                  44      0     18      0   100%
+app/services/__init__.py                      0      0      0      0   100%
+app/services/admin_service.py               146      0     54      0   100%
+app/services/auth_service.py                 76      0     32      0   100%
+app/services/book_service.py                 29      0      8      0   100%
+app/services/cart_service.py                 56      0     26      0   100%
+app/services/order_service.py                60      0     28      0   100%
+app/services/statistics_service.py           34      0     10      0   100%
+app/utils/__init__.py                         0      0      0      0   100%
+app/utils/decorators.py                      23      0      8      0   100%
+app/utils/helpers.py                         59      0     22      0   100%
+app/utils/validators.py                      67      0     30      0   100%
+-------------------------------------------------------------------------------------
+TOTAL                                      1353      1    308      2    99%

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_pagination, status_badge with context %}
+{% block title %}Đơn hàng của tôi{% endblock %}
+{% block content %}
+<h1 class="page-title">Đơn hàng của tôi</h1>
+{% if orders %}
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th class="text-end">Tổng tiền</th><th>Trạng thái</th><th></th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td>#{{ o.id }}</td><td>{{ o.created_at }}</td><td class="text-end">{{ o.total_amount | vnd }}</td>
+      <td>{{ status_badge(o.status) }}</td>
+      <td class="text-end"><a href="{{ url_for('orders.detail', order_id=o.id) }}">Xem chi tiết</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{{ render_pagination(pagination, 'orders.history') }}
+{% else %}
+  <div class="empty-state">Bạn chưa có đơn hàng nào. <a href="{{ url_for('books.index') }}">Mua sách ngay</a>.</div>
+{% endif %}
+{% endblock %}

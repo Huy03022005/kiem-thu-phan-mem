@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import book_card, render_pagination with context %}
+{% block title %}{% if mode == 'category' %}{{ category.name }}{% else %}Tìm kiếm{% endif %}{% endblock %}
+{% block content %}
+{% if mode == 'category' %}
+  <h1 class="page-title">{{ category.name }}</h1>
+  {% if category.description %}<p class="text-muted">{{ category.description }}</p>{% endif %}
+  <p class="text-muted">{{ pagination.total }} cuốn sách</p>
+{% else %}
+  {% if is_empty_keyword %}
+    <h1 class="page-title">Tìm kiếm sách</h1>
+    <div class="empty-state">Nhập tên sách hoặc tác giả vào ô tìm kiếm để bắt đầu.</div>
+  {% else %}
+    <h1 class="page-title">Kết quả cho “{{ keyword }}”</h1>
+    <p class="text-muted">{{ pagination.total }} cuốn sách phù hợp</p>
+  {% endif %}
+{% endif %}
+
+{% if books %}
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+    {% for book in books %}<div class="col">{{ book_card(book) }}</div>{% endfor %}
+  </div>
+  {% if mode == 'category' %}
+    {{ render_pagination(pagination, 'books.category', category_id=category.id) }}
+  {% else %}
+    {{ render_pagination(pagination, 'books.search', keyword=keyword) }}
+  {% endif %}
+{% elif not (mode == 'search' and is_empty_keyword) %}
+  <div class="empty-state">
+    {% if mode == 'category' %}Danh mục này chưa có sách.{% else %}Không có sách nào khớp với “{{ keyword }}”. Thử từ khóa ngắn hơn hoặc duyệt theo danh mục.{% endif %}
+  </div>
+{% endif %}
+{% endblock %}

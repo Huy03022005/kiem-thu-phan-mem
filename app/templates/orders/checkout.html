@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, input_field with context %}
+{% block title %}Đặt hàng{% endblock %}
+{% block content %}
+<h1 class="page-title">Thông tin giao hàng</h1>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <form method="post" action="{{ url_for('orders.checkout') }}" novalidate>
+      {{ csrf() }}
+      {{ input_field('receiver_name', 'Họ tên người nhận', form.get('receiver_name', ''), error=errors.get('receiver_name')) }}
+      {{ input_field('phone', 'Số điện thoại', form.get('phone', ''), 'tel', error=errors.get('phone'), hint='Ví dụ 0912345678 hoặc +84912345678.') }}
+      <div class="mb-3">
+        <label class="form-label" for="f-address">Địa chỉ giao hàng</label>
+        <textarea class="form-control {{ 'is-invalid' if errors.get('address') else '' }}" id="f-address" name="address" rows="3">{{ form.get('address', '') }}</textarea>
+        {% if errors.get('address') %}<div class="invalid-feedback">{{ errors.get('address') }}</div>{% endif %}
+      </div>
+      <button class="btn btn-primary" type="submit">Xác nhận đặt hàng</button>
+      <a class="btn btn-link" href="{{ url_for('cart.view') }}">Quay lại giỏ hàng</a>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <div class="summary-box">
+      <h2 class="h5">Đơn hàng của bạn</h2>
+      <ul class="list-unstyled mb-3">
+        {% for item in items %}
+          <li class="d-flex justify-content-between py-1"><span>{{ item.book.title }} × {{ item.quantity }}</span><span>{{ item.subtotal | vnd }}</span></li>
+        {% endfor %}
+      </ul>
+      <div class="d-flex justify-content-between fw-bold border-top pt-2"><span>Tổng cộng</span><span>{{ total_amount | vnd }}</span></div>
+      <p class="small text-muted mt-2 mb-0">Tổng tiền được tính lại trên máy chủ khi bạn xác nhận.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

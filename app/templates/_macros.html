@@ -1,0 +1,69 @@
+{# Các macro dùng chung. Luôn import với "with context" để dùng được request/csrf_token. #}
+
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro cover(book) %}
+  {% if book.cover_image %}
+    <img class="book-cover-img" src="{{ url_for('static', filename='uploads/' ~ book.cover_image) }}" alt="Bìa sách {{ book.title }}" loading="lazy">
+  {% else %}
+    <div class="book-cover tone-{{ book.id % 6 }}" role="img" aria-label="Bìa sách {{ book.title }}">
+      <span class="cover-title">{{ book.title }}</span>
+      <span class="cover-author">{{ book.author }}</span>
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{% macro book_card(book) %}
+  <article class="book-card h-100">
+    <a class="book-card-cover" href="{{ url_for('books.detail', book_id=book.id) }}">{{ cover(book) }}</a>
+    <div class="book-card-body">
+      <h3 class="book-card-title"><a href="{{ url_for('books.detail', book_id=book.id) }}">{{ book.title }}</a></h3>
+      <p class="book-card-author">{{ book.author }}</p>
+      <p class="book-card-price">{{ book.price | vnd }}</p>
+      {% if book.stock > 0 %}
+        <form method="post" action="{{ url_for('cart.add') }}">
+          {{ csrf() }}
+          <input type="hidden" name="book_id" value="{{ book.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+          <button class="btn btn-primary btn-sm w-100" type="submit">Thêm vào giỏ</button>
+        </form>
+      {% else %}
+        <button class="btn btn-outline-secondary btn-sm w-100" type="button" disabled>Hết hàng</button>
+      {% endif %}
+    </div>
+  </article>
+{% endmacro %}
+
+{# Phân trang: truyền tên endpoint và các tham số cố định (category_id, keyword, q, status...). #}
+{% macro render_pagination(p, endpoint) %}
+  {% if p.pages > 1 %}
+  <nav aria-label="Phân trang" class="mt-4">
+    <ul class="pagination justify-content-center flex-wrap">
+      <li class="page-item {{ '' if p.has_prev else 'disabled' }}">
+        <a class="page-link" href="{{ url_for(endpoint, page=p.prev_page, **kwargs) }}">Trước</a>
+      </li>
+      {% for n in range(1, p.pages + 1) %}
+        <li class="page-item {{ 'active' if n == p.page else '' }}">
+          <a class="page-link" href="{{ url_for(endpoint, page=n, **kwargs) }}">{{ n }}</a>
+        </li>
+      {% endfor %}
+      <li class="page-item {{ '' if p.has_next else 'disabled' }}">
+        <a class="page-link" href="{{ url_for(endpoint, page=p.next_page, **kwargs) }}">Sau</a>
+      </li>
+    </ul>
+  </nav>
+  {% endif %}
+{% endmacro %}
+
+{% macro input_field(name, label, value='', type='text', error=None, attrs='', hint='') %}
+  <div class="mb-3">
+    <label class="form-label" for="f-{{ name }}">{{ label }}</label>
+    <input class="form-control {{ 'is-invalid' if error else '' }}" id="f-{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value }}" {{ attrs | safe }}>
+    {% if error %}<div class="invalid-feedback">{{ error }}</div>{% elif hint %}<div class="form-text">{{ hint }}</div>{% endif %}
+  </div>
+{% endmacro %}
+
+{% macro status_badge(status) %}
+  <span class="badge text-bg-{{ status | status_badge }}">{{ status | status_label }}</span>
+{% endmacro %}

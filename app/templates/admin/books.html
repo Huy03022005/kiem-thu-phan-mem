@@ -1,0 +1,31 @@
+{% extends "admin/base_admin.html" %}
+{% from "_macros.html" import csrf, render_pagination with context %}
+{% block title %}Quản lý sách{% endblock %}
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <h1 class="page-title mb-0">Quản lý sách</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.book_create') }}">Thêm sách</a>
+</div>
+<form class="d-flex gap-2 mb-3" method="get" action="{{ url_for('admin.books') }}">
+  <input class="form-control" name="q" value="{{ keyword }}" placeholder="Tìm theo tên sách hoặc tác giả" aria-label="Tìm sách">
+  <button class="btn btn-outline-primary" type="submit">Tìm</button>
+</form>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Mã</th><th>Tiêu đề</th><th>Tác giả</th><th>Danh mục</th><th class="text-end">Giá</th><th class="text-end">Tồn</th><th></th></tr></thead>
+  <tbody>
+  {% for b in books %}
+    <tr>
+      <td>{{ b.id }}</td><td>{{ b.title }}</td><td>{{ b.author }}</td><td>{{ b.category_name }}</td>
+      <td class="text-end">{{ b.price | vnd }}</td><td class="text-end">{{ b.stock }}</td>
+      <td class="text-end text-nowrap">
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.book_edit', book_id=b.id) }}">Sửa</a>
+        <form class="d-inline" method="post" action="{{ url_for('admin.book_delete', book_id=b.id) }}" data-confirm="Xóa sách “{{ b.title }}”?">{{ csrf() }}<button class="btn btn-outline-danger btn-sm" type="submit">Xóa</button></form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="text-center text-muted py-4">Không có sách nào.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{{ render_pagination(pagination, 'admin.books', q=keyword) }}
+{% endblock %}

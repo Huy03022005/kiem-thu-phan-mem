@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge with context %}
+{% block title %}Đơn hàng #{{ order.id }}{% endblock %}
+{% block content %}
+<h1 class="page-title">Đơn hàng #{{ order.id }} {{ status_badge(order.status) }}</h1>
+<div class="row g-4 mb-3">
+  <div class="col-md-6"><div class="summary-box">
+    <h2 class="h6">Giao tới</h2>
+    <div>{{ order.receiver_name }}</div><div>{{ order.phone }}</div><div>{{ order.address }}</div>
+  </div></div>
+  <div class="col-md-6"><div class="summary-box">
+    <h2 class="h6">Thông tin đơn</h2>
+    <div>Ngày đặt: {{ order.created_at }}</div><div>Tổng tiền: <strong>{{ order.total_amount | vnd }}</strong></div>
+  </div></div>
+</div>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Sách</th><th class="text-end">Đơn giá</th><th class="text-end">SL</th><th class="text-end">Thành tiền</th></tr></thead>
+  <tbody>
+  {% for i in order.items %}
+    <tr><td>{{ i.book_title }}</td><td class="text-end">{{ i.unit_price | vnd }}</td><td class="text-end">{{ i.quantity }}</td><td class="text-end">{{ i.subtotal | vnd }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<a href="{{ url_for('orders.history') }}">← Quay lại danh sách đơn</a>
+{% endblock %}
