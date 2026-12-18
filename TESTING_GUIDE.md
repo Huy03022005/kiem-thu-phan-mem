@@ -29,6 +29,25 @@ python run.py
 
 Truy cập <http://127.0.0.1:5000>. Đăng nhập thử bằng `admin / Admin@123` hoặc `user1 / User@1234`.
 
+## 3.1. Kiểm thử hộp đen bằng Selenium
+
+Cài thêm Selenium trong bước cài requirements và bảo đảm máy có Google Chrome/Chromium. Mỗi Use Case có một file riêng trong `blackbox_tests/`. Có thể chạy toàn bộ hoặc chỉ chạy một Use Case; runner tự khởi tạo database mẫu tạm, bật CSRF và xuất trạng thái vào Excel:
+
+```powershell
+python scripts/blackbox_selenium.py                 # chạy toàn bộ 14 UC
+python scripts/blackbox_selenium.py UC-01           # chỉ chạy UC-01
+python -m blackbox_tests.uc_01_register             # chạy file UC-01 trực tiếp
+```
+
+Mặc định báo cáo được tạo tại `bao_cao_kiem_thu_hop_den.xlsx`. Có thể chỉ định đường dẫn khác bằng `--output`:
+
+```powershell
+python scripts/blackbox_selenium.py UC-01 --output reports\kiem_thu.xlsx
+```
+
+Runner dùng Selenium Manager để tìm/tải driver tương thích khi cần; lần chạy đầu có thể cần kết nối Internet.
+Nếu đã cài ChromeDriver tương thích ở vị trí riêng, đặt biến môi trường `CHROMEDRIVER` trỏ tới file thực thi đó trước khi chạy.
+
 ## 4. Chạy toàn bộ test
 
 ```powershell
