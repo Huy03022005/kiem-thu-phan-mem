@@ -45,9 +45,10 @@ def _reset_database(database_path):
         conn.close()
 
 
-def _create_driver(download_path):
+def _create_driver(download_path, headless=True):
     options = webdriver.ChromeOptions()
-    options.add_argument("--headless=new")
+    if headless:
+        options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--window-size=1440,1000")
@@ -64,7 +65,7 @@ def _create_driver(download_path):
     return webdriver.Chrome(service=service, options=options)
 
 
-def run_cases(cases, output_path=DEFAULT_REPORT):
+def run_cases(cases, output_path=DEFAULT_REPORT, headless=True):
     """Chạy các ca được chọn; các ca còn lại trong Excel được đánh dấu CHƯA CHẠY."""
     results = {}
     temp_dir = tempfile.TemporaryDirectory(prefix="bookshop-blackbox-")
@@ -87,7 +88,7 @@ def run_cases(cases, output_path=DEFAULT_REPORT):
         base_url = f"http://127.0.0.1:{server.server_port}"
         server_thread = threading.Thread(target=server.serve_forever, daemon=True)
         server_thread.start()
-        driver = _create_driver(download_path)
+        driver = _create_driver(download_path, headless=headless)
         wait = WebDriverWait(driver, 10)
         driver.get(base_url)
         wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "a.brand")))
@@ -238,11 +239,17 @@ def main():
         default=DEFAULT_REPORT,
         help="Đường dẫn file Excel kết quả.",
     )
+    parser.add_argument(
+        "--headed",
+        "--show-browser",
+        action="store_true",
+        help="Hiển thị cửa sổ Chrome trong khi chạy kiểm thử.",
+    )
     args = parser.parse_args()
     selected = CASES if args.case_id is None else [
         case for case in CASES if case["id"] == args.case_id
     ]
-    return run_cases(selected, args.output)
+    return run_cases(selected, args.output, headless=not args.headed)
 
 
 if __name__ == "__main__":

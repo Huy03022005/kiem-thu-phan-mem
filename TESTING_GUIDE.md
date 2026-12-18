@@ -36,6 +36,8 @@ Cài thêm Selenium trong bước cài requirements và bảo đảm máy có Go
 ```powershell
 python scripts/blackbox_selenium.py                 # chạy toàn bộ 14 UC
 python scripts/blackbox_selenium.py UC-01           # chỉ chạy UC-01
+python scripts/blackbox_selenium.py UC-01 --headed # hiện cửa sổ Chrome và tự chạy UC-01
+python scripts/blackbox_selenium.py --headed       # hiện cửa sổ Chrome khi chạy toàn bộ
 python -m blackbox_tests.uc_01_register             # chạy file UC-01 trực tiếp
 ```
 
